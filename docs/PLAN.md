@@ -40,3 +40,5 @@
 ## 12 月 24 日验证记录
 
 [原始分析与地图](https://github.com/gHaha666/world-of-zuul-1-template/pull/13) · [代码标注、构建及基线测试](https://github.com/gHaha666/world-of-zuul-1-template/pull/14)。原版输入脚本复测一致，10 个测试通过，Checkstyle 零违规，文档生成成功。第 11 项已接入双工作流，最终联动复测留在第 3 天。
+
+[分支构建日志](https://github.com/gHaha666/world-of-zuul-1-template/actions/runs/51542188538) 显示 wget 下载 Maven 3.9.9 失败，测试还未开始。[同一提交的 PR 检查](https://github.com/gHaha666/world-of-zuul-1-template/actions/runs/51542201939) 通过。线上改用 Ubuntu 运行器预装的 Maven，减少启动时的一次远程下载。本地仍使用 Wrapper。复测见 [PR #14 检查记录](https://github.com/gHaha666/world-of-zuul-1-template/pull/14/checks)。
