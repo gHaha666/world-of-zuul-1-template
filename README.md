@@ -1,6 +1,26 @@
+# World of Zuul · 校园探险
+
+[![测试与文档](https://github.com/gHaha666/world-of-zuul-1-template/actions/workflows/test.yml/badge.svg?branch=master)](https://github.com/gHaha666/world-of-zuul-1-template/actions/workflows/test.yml)
+[![代码规范](https://github.com/gHaha666/world-of-zuul-1-template/actions/workflows/linter.yml/badge.svg?branch=master)](https://github.com/gHaha666/world-of-zuul-1-template/actions/workflows/linter.yml)
+
 [实践报告](REPORT.md) · [开发计划](docs/PLAN.md) · [原版运行记录](docs/baseline.txt)
 
-# 软件工程实训任务一：代码规范与标注
+## 快速运行
+
+当前版本支持 `help`、`go 方向` 和 `quit`。从校门输入 `go south`，然后输入 `go east` 可到达办公室。
+
+在项目根目录使用 JDK 12 或 17，首次运行需联网下载 Maven 和依赖。Windows PowerShell 命令如下，Linux 和 macOS 将 `.\mvnw.cmd` 换成 `./mvnw`。
+
+```powershell
+.\mvnw.cmd clean verify checkstyle:check javadoc:javadoc
+java -cp target/classes cn.edu.whut.sept.zuul.Main
+```
+
+本地报告入口为 `target/site/jacoco/index.html` 和 `target/reports/apidocs/index.html`。GitHub Actions 的测试任务也会上传报告。
+
+---
+
+## 软件工程实训任务一：代码规范与标注
 
 ## 任务目的
 * 理解软件代码规范的重要性

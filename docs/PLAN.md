@@ -36,3 +36,7 @@
 |阅读原版|Game 类说明位于 package 之前，文档工具无法据此生成类说明|移动到类声明前，生成文档后检查 Game 页面|
 |原版试玩|quit now 提示 Quit what? 后继续读命令，与注释中的再次确认不符|保留程序行为，修订注释并增加回归断言|
 |阅读输入逻辑|直接调用 nextLine，输入结束时缺少判断|留到 [#6](https://github.com/gHaha666/world-of-zuul-1-template/issues/6) 处理，避免把行为变化混入标注提交|
+
+## 12 月 24 日验证记录
+
+[原始分析与地图](https://github.com/gHaha666/world-of-zuul-1-template/pull/13) · [代码标注、构建及基线测试](https://github.com/gHaha666/world-of-zuul-1-template/pull/14)。原版输入脚本复测一致，10 个测试通过，Checkstyle 零违规，文档生成成功。第 11 项已接入双工作流，最终联动复测留在第 3 天。

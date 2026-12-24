@@ -18,6 +18,8 @@ javac -encoding UTF-8 -d out (Get-ChildItem src -Recurse -Filter *.java).FullNam
 
 `go` 缺参数时提示 `Go where?`。校门向北无门，下一次向南仍能到实验室。随后向东进入办公室。原版不认识 `back`，带参数的 `quit now` 也没有结束游戏，直到最后的 `quit` 才退出。
 
+![原始输入脚本的输出记录](docs/images/baseline-output.png)
+
 ## 2. 原始项目分析
 
 ### 2.1 六个类怎样协作
@@ -92,3 +94,62 @@ flowchart LR
 
 教材第 7 章讨论的隐性耦合可以在命令分派中观察到。CommandWords 与 Game 并不直接调用对方，却必须同时认识同一批词。后续可用注册表统一校验、帮助与执行，再用新增 look 时的实际修改范围检验设计。输入结束与空行也需要分开处理，前者没有下一行，后者仍是一条可以解析的输入。
 
+
+## 3. 代码规范与标注
+
+### 3.1 说明方法的实际行为
+
+原版 Game 的说明在 package 声明之前。把它移到类声明前，包的职责放进 package-info.java。执行 Javadoc 后，在 Game 页面核对类说明，并将私有方法纳入生成范围。
+
+原先 quit 的注释提到再次确认，但方法只检查第二个词。输入 `quit now` 时返回 false，外层循环继续读取下一条命令。修订后的注释解释了这个返回值，测试则在这条命令后输入 help，确认程序确实继续运行。[查看标注改动](https://github.com/gHaha666/world-of-zuul-1-template/commit/f9ff279)
+
+### 3.2 格式与质量检查
+
+[Checkstyle 规则](config/checkstyle/checkstyle.xml) 检查源码和测试中的命名、花括号、空白、导入和行长。检查结果为 0 违规。Javadoc 包含私有成员，遇到警告构建失败。文档工具无法判断注释是否符合实际行为，因此还要核对输出和测试。
+
+### 3.3 如何确认没有改变原有游戏
+
+标注前后使用第 1 节同一组输入，按行比较标准输出，结果一致。这个对比只覆盖该条路径。房间出口顺序依赖 HashMap，自动化测试分别验证出口存在，避免把特定顺序当作接口约定。
+
+## 4. 设计改进
+
+下一阶段将对比条件分支、枚举和命令注册表，检查新增命令时需要同时修改哪些位置。[任务 #6](https://github.com/gHaha666/world-of-zuul-1-template/issues/6)
+
+## 5. 功能扩充
+
+原版尚不支持物品、回退、传送和背包。验收条件见[任务表](docs/PLAN.md)的第 7～9 项。
+
+## 6. 测试与质量
+
+### 6.1 重构前的基线
+
+Windows 使用 JDK 12.0.1，GitHub Actions 使用 JDK 17，Maven Wrapper 固定为 3.9.9，编译目标为 Java 11。执行[首页的验证命令](README.md#快速运行)，Surefire 共执行 10 个测试，失败、错误、跳过均为 0。
+
+|测试类|通过数|验证内容|
+|---|---:|---|
+|[RoomTest](test/cn/edu/whut/sept/zuul/RoomTest.java)|3|单向出口、同方向覆盖、多出口描述|
+|[ParserTest](test/cn/edu/whut/sept/zuul/ParserTest.java)|4|多余空白、无参数、空行、未知命令|
+|[GameIntegrationTest](test/cn/edu/whut/sept/zuul/GameIntegrationTest.java)|3|错误移动后的合法路线、带参数退出、未知命令后的往返|
+
+### 6.2 覆盖率与局限
+
+![六个原始类的 JaCoCo 汇总](docs/images/baseline-coverage.png)
+
+[基线测试提交](https://github.com/gHaha666/world-of-zuul-1-template/commit/de6e056) 的 6 个类共覆盖 121/122 行（99.18%）、33/34 个分支（97.06%）。未执行的行来自 Main 的默认构造器，程序直接调用静态入口。另一处在 Game 最后一次判断 quit 的分支。合法词只有三种，未知词已提前返回，排除 help 和 go 后只剩 quit。这也说明词表和分派逻辑存在相互依赖。
+
+测试临时替换系统输入输出并在 finally 中恢复，因此目前需要串行执行。输入流提前结束尚未处理。高覆盖率不能说明这个问题已经解决。
+
+[测试和文档运行](https://github.com/gHaha666/world-of-zuul-1-template/actions/runs/51540966617) · [规范检查](https://github.com/gHaha666/world-of-zuul-1-template/actions/runs/51540966623)
+
+## 7. 个人软件过程
+
+12 月 24 日先合并[源码分析与地图](https://github.com/gHaha666/world-of-zuul-1-template/pull/13)，再通过[第二次变更](https://github.com/gHaha666/world-of-zuul-1-template/pull/14)整理注释、构建和测试。计划工时、问题与任务链接见[开发记录](docs/PLAN.md)。
+
+## 8. 阶段反思
+
+最值得保留的断言是错误之后还可以做什么。例如只验证程序打印了 Quit what?，无法排除打印后直接退出的错误。继续输入 help 并检查输出顺序，才能验证主循环仍在运行。
+
+## 9. 参考资料
+
+- [原始仓库任务说明](https://github.com/gHaha666/world-of-zuul-1-template/blob/9c68839/README.md)
+- 课程资料《c7-样例工程结构基本说明》第 7 章，重点参考类之间的耦合、责任驱动设计、重构与测试。
