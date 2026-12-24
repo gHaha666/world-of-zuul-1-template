@@ -1,0 +1,33 @@
+classDiagram
+direction LR
+class Main {
+  +main(String[] args)$
+}
+class Game {
+  -Room currentRoom
+  +play()
+  -processCommand(Command command) boolean
+}
+class Parser {
+  +getCommand() Command
+  +showCommands()
+}
+class CommandWords {
+  +isCommand(String word) boolean
+  +showAll()
+}
+class Command {
+  +isUnknown() boolean
+  +getSecondWord() String
+}
+class Room {
+  +getExit(String direction) Room
+  +getLongDescription() String
+}
+Main ..> Game : 创建
+Game --> Parser : 持有
+Game --> Room : 当前房间
+Game ..> Command : 执行
+Parser --> CommandWords : 校验
+Parser ..> Command : 创建
+Room "1" --> "0..*" Room : 出口
