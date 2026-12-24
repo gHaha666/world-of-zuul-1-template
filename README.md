@@ -1,3 +1,5 @@
+[实践报告](REPORT.md) · [开发计划](docs/PLAN.md) · [原版运行记录](docs/baseline.txt)
+
 # 软件工程实训任务一：代码规范与标注
 
 ## 任务目的
