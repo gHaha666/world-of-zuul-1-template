@@ -3,46 +3,72 @@ package cn.edu.whut.sept.zuul;
 import java.util.Set;
 import java.util.HashMap;
 
-public class Room
-{
+/**
+ * 表示一个地点，保存房间说明和按方向索引的相邻房间。
+ */
+public class Room {
+    /**
+     * 描述玩家所在地点的短语。
+     */
     private String description;
+    /**
+     * 方向到目标房间的映射。
+     */
     private HashMap<String, Room> exits;
 
-    public Room(String description)
-    {
+    /**
+     * 创建没有出口的房间。
+     * @param description 地点描述
+     */
+    public Room(String description) {
         this.description = description;
         exits = new HashMap<>();
     }
 
-    public void setExit(String direction, Room neighbor)
-    {
+    /**
+     * 设置单向出口。相同方向的新目标会覆盖旧目标。
+     * @param direction 出口方向
+     * @param neighbor 该方向通往的房间
+     */
+    public void setExit(String direction, Room neighbor) {
         exits.put(direction, neighbor);
     }
 
-    public String getShortDescription()
-    {
+    /**
+     * 读取地点描述。
+     * @return 不含出口的房间说明
+     */
+    public String getShortDescription() {
         return description;
     }
 
-    public String getLongDescription()
-    {
+    /**
+     * 组合当前位置和出口提示。
+     * @return 分行显示的地点及可用方向
+     */
+    public String getLongDescription() {
         return "You are " + description + ".\n" + getExitString();
     }
 
-    private String getExitString()
-    {
+    /**
+     * 从出口表中提取方向，不保证排列顺序。
+     * @return 以 Exits: 开头的方向列表
+     */
+    private String getExitString() {
         String returnString = "Exits:";
         Set<String> keys = exits.keySet();
-        for(String exit : keys) {
+        for (String exit : keys) {
             returnString += " " + exit;
         }
         return returnString;
     }
 
-    public Room getExit(String direction)
-    {
+    /**
+     * 查询一个方向的出口。
+     * @param direction 要查询的方向
+     * @return 相邻房间，无出口时为 null
+     */
+    public Room getExit(String direction) {
         return exits.get(direction);
     }
 }
-
-
