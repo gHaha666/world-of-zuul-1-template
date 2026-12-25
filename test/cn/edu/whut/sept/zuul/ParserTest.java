@@ -4,21 +4,18 @@ import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
-import java.io.ByteArrayInputStream;
-import java.io.InputStream;
-import java.nio.charset.StandardCharsets;
+import cn.edu.whut.sept.zuul.command.CommandRegistry;
 import org.junit.jupiter.api.Test;
 
-/** 原版解析器构造时绑定标准输入，测试结束后必须恢复。 */
+/** 单行解析不需要替换系统输入。 */
 class ParserTest {
     private Command parse(String line) {
-        InputStream original = System.in;
-        try {
-            System.setIn(new ByteArrayInputStream((line + "\n").getBytes(StandardCharsets.UTF_8)));
-            return new Parser().getCommand();
-        } finally {
-            System.setIn(original);
-        }
+        return new Parser(new CommandRegistry()).parseLine(line);
+    }
+
+    @Test
+    void preservesMultiWordArgument() {
+        assertEquals("tool kit", parse("GO Tool   Kit").getSecondWord());
     }
 
     @Test

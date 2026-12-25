@@ -4,7 +4,6 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
 
 import java.io.ByteArrayInputStream;
 import java.io.ByteArrayOutputStream;
-import java.io.InputStream;
 import java.io.PrintStream;
 import java.nio.charset.StandardCharsets;
 import org.junit.jupiter.api.Test;
@@ -12,17 +11,10 @@ import org.junit.jupiter.api.Test;
 /** 从真实入口执行命令脚本，检查输出的先后关系。 */
 class GameIntegrationTest {
     private String play(String... commands) {
-        InputStream input = System.in;
-        PrintStream output = System.out;
         ByteArrayOutputStream bytes = new ByteArrayOutputStream();
         String script = String.join("\n", commands) + "\n";
         try (PrintStream capture = new PrintStream(bytes, true, StandardCharsets.UTF_8)) {
-            System.setIn(new ByteArrayInputStream(script.getBytes(StandardCharsets.UTF_8)));
-            System.setOut(capture);
-            Main.main(new String[0]);
-        } finally {
-            System.setIn(input);
-            System.setOut(output);
+            new Game(new ByteArrayInputStream(script.getBytes(StandardCharsets.UTF_8)), capture).play();
         }
         return bytes.toString(StandardCharsets.UTF_8);
     }
@@ -55,4 +47,10 @@ class GameIntegrationTest {
         assertSequence(text, "I don't know", "in the campus pub", "outside the main entrance",
                 "in a lecture theater", "Good bye.");
     }
+
+    @Test
+    void endOfInputStopsCleanly() {
+        assertSequence(play("help"), "Your command words", "Good bye.");
+    }
+
 }

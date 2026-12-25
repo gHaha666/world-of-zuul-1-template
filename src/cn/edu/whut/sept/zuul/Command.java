@@ -9,14 +9,14 @@ public class Command {
      */
     private String commandWord;
     /**
-     * 第二个词，缺省时为 null。
+     * 完整参数，缺省时为 null。
      */
     private String secondWord;
 
     /**
      * 保存解析结果。
      * @param firstWord 合法命令词，未知时为 null
-     * @param secondWord 第二个词，没有时为 null
+     * @param secondWord 完整参数，没有时为 null
      */
     public Command(String firstWord, String secondWord) {
         commandWord = firstWord;
@@ -33,7 +33,7 @@ public class Command {
 
     /**
      * 读取参数。
-     * @return 第二个词，缺省时为 null
+     * @return 完整参数，缺省时为 null
      */
     public String getSecondWord() {
         return secondWord;
@@ -48,7 +48,7 @@ public class Command {
     }
 
     /**
-     * 检查输入是否包含第二个词。
+     * 检查输入是否包含完整参数。
      * @return 存在参数时返回 true
      */
     public boolean hasSecondWord() {
