@@ -15,6 +15,10 @@ public final class CommandRegistry {
         register("go", new GoCommand());
         register("quit", new QuitCommand());
         register("help", new HelpCommand(this));
+        register("take", new TakeCommand());
+        register("drop", new DropCommand());
+        register("items", new ItemsCommand());
+        register("eat", new EatCommand());
         register("back", new BackCommand());
         register("look", new LookCommand());
     }

@@ -59,4 +59,28 @@ public final class Inventory {
         }
         return text.append("\nTotal: ").append(weight()).append(" kg").toString();
     }
+
+    /**
+     * 将所有物品一次性移到另一份清单，同名冲突时保持原状。
+     * @param target 目标清单
+     * @return 是否成功
+     */
+    boolean moveAllTo(Inventory target) {
+        if (items.keySet().stream().anyMatch(target.items::containsKey)) {
+            return false;
+        }
+        target.items.putAll(items);
+        items.clear();
+        return true;
+    }
+
+
+    /**
+     * 判断清单是否为空。
+     * @return 无物品时为 true，零重量物品也算在内
+     */
+    boolean isEmpty() {
+        return items.isEmpty();
+    }
+
 }
