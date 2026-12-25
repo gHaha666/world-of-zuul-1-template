@@ -1,0 +1,83 @@
+Welcome to the World of Zuul!
+Type 'help' if you need help.
+You are outside the main entrance of the university.
+Exits: east south west
+Room items: (empty)
+Total: 0 kg
+> You are lost. You are alone. You wander
+around at the university.
+Your command words are:
+go  quit  help  take  drop  items  eat  back  look
+> You are in a computing lab.
+Exits: north east south
+Room items:
+- tool kit (3 kg) - Equipment for repairs
+- book (2 kg) - Java handbook
+- key (1 kg) - Office key
+- cookie (1 kg) - Magic cookie: eat to carry 5 kg more
+Total: 7 kg
+> You are in a computing lab.
+Exits: north east south
+Room items:
+- tool kit (3 kg) - Equipment for repairs
+- book (2 kg) - Java handbook
+- key (1 kg) - Office key
+- cookie (1 kg) - Magic cookie: eat to carry 5 kg more
+Total: 7 kg
+> Taken: tool kit
+> Taken: book
+> Too heavy! Drop something or eat a cookie.
+> Room items:
+- key (1 kg) - Office key
+- cookie (1 kg) - Magic cookie: eat to carry 5 kg more
+Total: 2 kg
+Bag:
+- tool kit (3 kg) - Equipment for repairs
+- book (2 kg) - Java handbook
+Total: 5 kg
+Load: 5/5 kg
+> Cookie eaten. Capacity: 10 kg
+> No cookie here or in your bag.
+> Taken: key
+> Room items: (empty)
+Total: 0 kg
+Bag:
+- tool kit (3 kg) - Equipment for repairs
+- book (2 kg) - Java handbook
+- key (1 kg) - Office key
+Total: 6 kg
+Load: 6/10 kg
+> You are in the computing admin office.
+Exits: west
+Room items: (empty)
+Total: 0 kg
+> Dropped: book
+> Dropped all items.
+> Room items:
+- book (2 kg) - Java handbook
+- tool kit (3 kg) - Equipment for repairs
+- key (1 kg) - Office key
+Total: 6 kg
+Bag: (empty)
+Total: 0 kg
+Load: 0/10 kg
+> There is no door!
+> You are in a computing lab.
+Exits: north east south
+Room items: (empty)
+Total: 0 kg
+> Transported!
+You are in a lecture theater.
+Exits: west
+Room items: (empty)
+Total: 0 kg
+> You are in a computing lab.
+Exits: north east south
+Room items: (empty)
+Total: 0 kg
+> You are outside the main entrance of the university.
+Exits: east south west
+Room items: (empty)
+Total: 0 kg
+> There is nowhere to go back to.
+> Thank you for playing.  Good bye.

@@ -7,7 +7,17 @@
 
 ## 快速运行
 
-当前版本支持 `help`、`go 方向` 和 `quit`。从校门输入 `go south`，然后输入 `go east` 可到达办公室。
+从校门输入 `go south` 到实验室，试试 `take Tool Kit` 和 `take book`。这时背包刚好满载，再取钥匙会被拒绝。去普通房间找一块随机出现的饼干，或者先放下物品。
+
+|命令|作用|
+|---|---|
+|`help`、`quit`|查看命令、退出|
+|`go south`、`back`|按出口移动或逐步回退。实验室南侧通往传送室|
+|`look`、`items`|查看房间，或同时检查地面和背包重量|
+|`take tool kit`、`drop book`、`drop all`|拾取物品，放下一件或全部物品|
+|`eat cookie`|吃掉背包或当前房间的饼干，本局负重上限增加 5 kg|
+
+[固定随机源的试玩输入](docs/day2-input.txt) · [对应输出](docs/day2-output.txt)
 
 在项目根目录使用 JDK 12 或 17，首次运行需联网下载 Maven 和依赖。Windows PowerShell 命令如下，Linux 和 macOS 将 `.\mvnw.cmd` 换成 `./mvnw`。
 
