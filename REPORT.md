@@ -129,11 +129,104 @@ Game 读取整行，Parser.parseLine 统一大小写和空白，将首词后的�
 
 保留原有十项行为断言，另测注册、大小写、重复词、帮助同步、多词参数和 EOF。合计 17 项通过。集成测试直接注入输入流与输出流，去掉了替换全局 System.in 和 System.out 的代码。空行仍提示无法识别，输入结束则正常退出。原版只读取前两个词，现在 go south extra 会查找完整方向而失败。出口改为按设置顺序展示，欢迎文字也做了简化。
 
+### 4.4 重构后的类图
+
+```mermaid
+classDiagram
+direction TB
+class CommandHandler {
+    <<interface>>
+    +execute(Command, Player, PrintStream) boolean
+}
+class Game {
+    +play()
+    -createRooms(Random) Room
+}
+class Player {
+    -String name
+    -int maxWeight
+    -Deque~Room~ history
+    +move(String) String
+    +back() String
+    +take(String) String
+    +drop(String) String
+    +eat(String) String
+    +items() String
+}
+class Room {
+    +getExit(String) Room
+    +enterFrom(Room) Room
+}
+class TransporterRoom {
+    +enterFrom(Room) Room
+}
+class Inventory {
+    +find(String) Item
+    +weight() long
+    +describe() String
+}
+class CommandRegistry {
+    +register(String, CommandHandler)
+    +find(String) CommandHandler
+    +names() String
+}
+Main ..> Game : 启动
+Game --> Player : 当前玩家
+Game --> Parser : 解析输入
+Game --> CommandRegistry : 查找处理器
+Parser --> CommandRegistry : 识别命令
+Parser ..> Command : 创建
+Game ..> CommandHandler : 调用
+CommandRegistry "1" --> "9" CommandHandler : 内置命令
+CommandHandler ..> Player
+CommandHandler ..> Command
+Player --> Room : 位置与历史
+Player *-- Inventory : 背包
+Room *-- Inventory : 地面
+Inventory o-- "0..*" Item
+Room --> Room : 有向出口
+Room <|-- TransporterRoom
+TransporterRoom --> Room : 候选落点
+TransporterRoom --> Random : 抽取
+CommandHandler <|.. GoCommand
+CommandHandler <|.. HelpCommand
+CommandHandler <|.. QuitCommand
+CommandHandler <|.. LookCommand
+CommandHandler <|.. BackCommand
+CommandHandler <|.. TakeCommand
+CommandHandler <|.. DropCommand
+CommandHandler <|.. ItemsCommand
+CommandHandler <|.. EatCommand
+HelpCommand --> CommandRegistry : 读取列表
+```
+
+图中的 9 指本版默认注册的处理器数，注册表仍可扩展。实心菱形表示房间和玩家各自拥有清单，空心菱形表示物品可以在清单之间转移。传送房只改变落点的计算，不直接修改历史栈。
+
+[原始类图源码](docs/diagrams/original.mmd) · [重构后类图源码](docs/diagrams/final.mmd)
+
 ## 5. 功能扩充
+
+```mermaid
+flowchart TB
+    P["酒吧 pub<br/>coffee · 1 kg"] -->|east| O["校门 outside<br/>起点"]
+    O -->|west| P
+    O -->|east| T["阶梯教室 theater"]
+    T -->|west| O
+    O -->|south| L["实验室 lab<br/>tool kit · 3 kg<br/>book · 2 kg · key · 1 kg"]
+    L -->|north| O
+    L -->|east| A["办公室 office"]
+    A -->|west| L
+    L -->|south| X{{"传送室"}}
+    X -.-> D["随机落点<br/>校门、酒吧、阶梯教室或办公室"]
+    style O fill:#d1fae5,color:#064e3b,stroke:#047857
+    style X fill:#fef3c7,color:#78350f,stroke:#b45309
+```
+
+实线是可输入的方向，虚线表示自动传送。饼干重 1 kg，每局随机出现在一个普通房间，图中只标固定物品。
 
 ### 5.1 房间物品与 look
 
-进入实验室或输入 look 都会显示工具箱、书和钥匙，总重 6 kg。Inventory 在这一阶段先供房间使用，按名称忽略大小写查找，避免重复放入同名物品。总重从现存物品计算，删除时无需维护第二份重量数据。新增 LookCommand 后只需在注册表登记，Game 的变化是放置物品，主循环和 Parser 均未修改。
+进入实验室或输入 look 都会显示工具箱、书和钥匙，固定物品共 6 kg，另有饼干时为 7 kg。Inventory 在这一阶段先供房间使用，按名称忽略大小写查找，避免重复放入同名物品。总重从现存物品计算，删除时无需维护第二份重量数据。新增 LookCommand 后只需在注册表登记，Game 的变化是放置物品，主循环和 Parser 均未修改。
 
 ### 5.2 多级回退
 

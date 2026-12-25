@@ -1,0 +1,13 @@
+flowchart TB
+    P["酒吧 pub<br/>coffee · 1 kg"] -->|east| O["校门 outside<br/>起点"]
+    O -->|west| P
+    O -->|east| T["阶梯教室 theater"]
+    T -->|west| O
+    O -->|south| L["实验室 lab<br/>tool kit · 3 kg<br/>book · 2 kg · key · 1 kg"]
+    L -->|north| O
+    L -->|east| A["办公室 office"]
+    A -->|west| L
+    L -->|south| X{{"传送室"}}
+    X -.-> D["随机落点<br/>校门、酒吧、阶梯教室或办公室"]
+    style O fill:#d1fae5,color:#064e3b,stroke:#047857
+    style X fill:#fef3c7,color:#78350f,stroke:#b45309
