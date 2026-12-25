@@ -6,6 +6,9 @@ import java.util.LinkedHashMap;
  * 表示一个地点，保存房间说明和按方向索引的相邻房间。
  */
 public class Room {
+    /** 留在此处的物品。 */
+    private final Inventory items = new Inventory();
+
     /**
      * 描述玩家所在地点的短语。
      */
@@ -46,7 +49,7 @@ public class Room {
      * @return 分行显示的地点及可用方向
      */
     public String getLongDescription() {
-        return "You are " + description + ".\n" + getExitString();
+        return "You are " + description + ".\n" + getExitString() + "\nRoom items:" + items.describe();
     }
 
     /**
@@ -69,4 +72,13 @@ public class Room {
     public Room getExit(String direction) {
         return exits.get(direction);
     }
+
+    /**
+     * 访问地面物品。
+     * @return 本房间的清单
+     */
+    public Inventory items() {
+        return items;
+    }
+
 }

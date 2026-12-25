@@ -66,6 +66,10 @@ public class Game {
 
         office.setExit("west", lab);
 
+        lab.items().add(new Item("tool kit", "Equipment for repairs", 3));
+        lab.items().add(new Item("book", "Java handbook", 2));
+        lab.items().add(new Item("key", "Office key", 1));
+        pub.items().add(new Item("coffee", "A warm flask", 1));
         return outside;
     }
 
