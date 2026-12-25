@@ -74,4 +74,15 @@ class PlayerTest {
         player.back();
         assertSame(lab, player.getRoom());
     }
+
+    @Test
+    void failedTransportPreservesLocationAndHistory() {
+        player.move("south");
+        lab.setExit("east", new TransporterRoom(List.of(lab), new Random(1)));
+        assertTrue(player.move("east").contains("No available destination"));
+        assertSame(lab, player.getRoom());
+        player.back();
+        assertSame(start, player.getRoom());
+    }
+
 }

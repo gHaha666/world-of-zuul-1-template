@@ -22,5 +22,6 @@ jobs:
       - uses: actions/upload-artifact@v6
         if: always()
         with:
+          if-no-files-found: error
           name: checkstyle
           path: target/checkstyle-result.xml

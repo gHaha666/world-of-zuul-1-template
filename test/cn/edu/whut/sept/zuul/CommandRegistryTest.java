@@ -38,4 +38,12 @@ class CommandRegistryTest {
     void ignoresCase() {
         assertEquals(registry.find("go"), registry.find("GO"));
     }
+
+    @Test
+    void invalidNameDoesNotChangeHelp() {
+        String before = registry.names();
+        assertThrows(IllegalArgumentException.class, () -> registry.register("go north", registry.find("go")));
+        assertEquals(before, registry.names());
+    }
+
 }

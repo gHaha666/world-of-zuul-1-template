@@ -88,4 +88,28 @@ class InventoryTest {
         assertTrue(player.eat("cookie").contains("No cookie"));
         assertTrue(player.items().contains("Load: 0/10 kg"));
     }
+
+    @Test
+    void duplicateNamesCannotOverwriteEitherItem() {
+        player.take("key");
+        Item other = new Item("KEY", "Spare", 2);
+        lab.items().add(other);
+        assertTrue(player.take("key").contains("Already carrying"));
+        assertTrue(player.drop("key").contains("Duplicate"));
+        assertSame(other, lab.items().find("key"));
+        lab.items().remove("key");
+        player.drop("key");
+        assertSame(key, lab.items().find("key"));
+    }
+
+    @Test
+    void dropAllChecksConflictsBeforeMovingAnything() {
+        player.take("book");
+        player.take("key");
+        lab.items().add(new Item("key", "Spare", 0));
+        assertTrue(player.drop("all").contains("Duplicate"));
+        assertNull(lab.items().find("book"));
+        assertTrue(player.items().contains("Load: 3/5 kg"));
+    }
+
 }
