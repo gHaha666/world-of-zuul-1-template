@@ -26,4 +26,10 @@ class ItemTest {
     void blankName() {
         assertThrows(IllegalArgumentException.class, () -> new Item(" ", "b", 0));
     }
+
+    @Test
+    void nullNameIsRejected() {
+        assertThrows(IllegalArgumentException.class, () -> new Item(null, "spare", 0));
+    }
+
 }
