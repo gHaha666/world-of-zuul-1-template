@@ -1,7 +1,6 @@
 package cn.edu.whut.sept.zuul;
 
-import java.util.Set;
-import java.util.HashMap;
+import java.util.LinkedHashMap;
 
 /**
  * 表示一个地点，保存房间说明和按方向索引的相邻房间。
@@ -14,7 +13,7 @@ public class Room {
     /**
      * 方向到目标房间的映射。
      */
-    private HashMap<String, Room> exits;
+    private LinkedHashMap<String, Room> exits;
 
     /**
      * 创建没有出口的房间。
@@ -22,7 +21,7 @@ public class Room {
      */
     public Room(String description) {
         this.description = description;
-        exits = new HashMap<>();
+        exits = new LinkedHashMap<>();
     }
 
     /**
@@ -51,16 +50,15 @@ public class Room {
     }
 
     /**
-     * 从出口表中提取方向，不保证排列顺序。
+     * 从出口表中提取方向，按设置顺序排列。
      * @return 以 Exits: 开头的方向列表
      */
     private String getExitString() {
-        String returnString = "Exits:";
-        Set<String> keys = exits.keySet();
-        for (String exit : keys) {
-            returnString += " " + exit;
+        StringBuilder text = new StringBuilder("Exits:");
+        for (String exit : exits.keySet()) {
+            text.append(" ").append(exit);
         }
-        return returnString;
+        return text.toString();
     }
 
     /**

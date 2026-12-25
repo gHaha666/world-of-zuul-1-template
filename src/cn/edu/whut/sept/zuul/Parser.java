@@ -1,62 +1,29 @@
 package cn.edu.whut.sept.zuul;
 
-import java.util.Scanner;
+import cn.edu.whut.sept.zuul.command.CommandRegistry;
+import java.util.Locale;
 
-/**
- * 从标准输入读取一行并识别前两个词。
- */
-public class Parser {
-    /**
-     * 用于校验命令词的词表。
-     */
-    private CommandWords commands;
-    /**
-     * 从标准输入读取整行的扫描器。
-     */
-    private Scanner reader;
+/** 解析单行输入，不直接读取控制台。 */
+public final class Parser {
+    private final CommandRegistry registry;
 
     /**
-     * 初始化命令表并绑定当前标准输入。
+     * 使用游戏的命令表。
+     * @param registry 可用命令
      */
-    public Parser() {
-        commands = new CommandWords();
-        reader = new Scanner(System.in);
+    public Parser(CommandRegistry registry) {
+        this.registry = registry;
     }
 
     /**
-     * 输出提示符，读取一行并保留前两个词。
-     * @return 解析结果，空行和未知词均产生未知命令
-     * @throws java.util.NoSuchElementException 输入流已结束时抛出
+     * 折叠空白并保留完整参数，允许多词名称。
+     * @param line 不含换行符的输入
+     * @return 空行或未注册词对应未知命令
      */
-    public Command getCommand() {
-        String inputLine;
-        String word1 = null;
-        String word2 = null;
-
-        System.out.print("> ");
-
-        inputLine = reader.nextLine();
-
-        Scanner tokenizer = new Scanner(inputLine);
-        if (tokenizer.hasNext()) {
-            word1 = tokenizer.next();
-            if (tokenizer.hasNext()) {
-                word2 = tokenizer.next();
-            }
-        }
-
-        // 未知命令仍保留第二个词，便于区分空行和带参数的输入。
-        if (commands.isCommand(word1)) {
-            return new Command(word1, word2);
-        } else {
-            return new Command(null, word2);
-        }
-    }
-
-    /**
-     * 输出可用的命令列表。
-     */
-    public void showCommands() {
-        commands.showAll();
+    public Command parseLine(String line) {
+        String normalized = line.strip().toLowerCase(Locale.ROOT).replaceAll("\\s+", " ");
+        String[] words = normalized.split(" ", 2);
+        String verb = registry.find(words[0]) == null ? null : words[0];
+        return new Command(verb, words.length == 2 ? words[1] : null);
     }
 }
