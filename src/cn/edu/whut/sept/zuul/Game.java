@@ -12,10 +12,15 @@ import java.util.Scanner;
  * @version 1.0
  */
 public class Game {
+    /** 识别和执行共用的命令表。 */
     private final CommandRegistry registry = new CommandRegistry();
+    /** 单行输入解析器。 */
     private final Parser parser = new Parser(registry);
+    /** 本局玩家。 */
     private final Player player;
+    /** 本局输入。 */
     private final Scanner input;
+    /** 本局输出。 */
     private final PrintStream out;
 
     /** 使用控制台开始一局。 */

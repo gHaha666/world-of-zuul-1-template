@@ -6,6 +6,7 @@ import java.io.PrintStream;
 
 /** 实时显示命令表。 */
 final class HelpCommand implements CommandHandler {
+    /** 识别和执行共用的命令表。 */
     private final CommandRegistry registry;
 
     /**

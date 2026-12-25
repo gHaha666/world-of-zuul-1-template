@@ -5,6 +5,7 @@ import java.util.Locale;
 
 /** 解析单行输入，不直接读取控制台。 */
 public final class Parser {
+    /** 识别和执行共用的命令表。 */
     private final CommandRegistry registry;
 
     /**

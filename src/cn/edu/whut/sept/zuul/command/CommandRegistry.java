@@ -7,6 +7,7 @@ import java.util.Objects;
 
 /** 识别、分派和帮助共用一张有序命令表。 */
 public final class CommandRegistry {
+    /** 命令名与执行对象的映射。 */
     private final Map<String, CommandHandler> handlers = new LinkedHashMap<>();
 
     /** 注册游戏内置命令。 */

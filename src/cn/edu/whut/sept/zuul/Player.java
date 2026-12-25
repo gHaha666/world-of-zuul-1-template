@@ -2,7 +2,9 @@ package cn.edu.whut.sept.zuul;
 
 /** 持有玩家身份和当前位置。 */
 public final class Player {
+    /** 玩家姓名。 */
     private final String name;
+    /** 玩家当前所在的房间。 */
     private Room room;
 
     /**
