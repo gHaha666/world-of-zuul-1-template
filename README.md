@@ -5,6 +5,16 @@
 
 [实践报告](REPORT.md) · [开发计划](docs/PLAN.md) · [原版运行记录](docs/baseline.txt)
 
+## 交付版导览
+
+从校门出发，拿上工具和书去办公室，或走进实验室南侧的传送室。游戏包含五个普通房间、一个传送入口和九个命令。
+
+|检查内容|入口|
+|---|---|
+|结构与功能|[实践报告](REPORT.md) · [重构类图](docs/diagrams/final.mmd) · [校园地图](docs/diagrams/campus.mmd)|
+|运行效果|[终端回放](docs/campus.cast) · [完整输出](docs/day2-output.txt)|
+|质量与过程|[测试源码](test/cn/edu/whut/sept/zuul) · [任务拆分](docs/PLAN.md) · [合并历史](https://github.com/gHaha666/world-of-zuul-1-template/pulls?q=is%3Apr+is%3Amerged) · [版本标签](https://github.com/gHaha666/world-of-zuul-1-template/tags)|
+
 ## 快速运行
 
 从校门输入 `go south` 到实验室，试试 `take Tool Kit` 和 `take book`。这时背包刚好满载，再取钥匙会被拒绝。去普通房间找一块随机出现的饼干，或者先放下物品。
