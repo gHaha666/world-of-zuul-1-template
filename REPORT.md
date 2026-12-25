@@ -1,10 +1,12 @@
 # 软件工程实践一 · World of Zuul
 
-[开发计划](docs/PLAN.md) · [原版源码](https://github.com/gHaha666/world-of-zuul-1-template/tree/9c68839/src/cn/edu/whut/sept/zuul/) · [试玩输出](docs/baseline.txt)
+[开发计划](docs/PLAN.md) · [原版源码](https://github.com/gHaha666/world-of-zuul-1-template/tree/9c68839/src/cn/edu/whut/sept/zuul/) · [原版试玩](docs/baseline.txt) · [交付版试玩](docs/day2-output.txt) · [代码与测试](#64-最终验收)
 
 ## 1. 项目概述
 
 原版用文本命令在校园内移动。第一阶段先记录原版对正确和错误输入的响应，再整理代码注释并建立回归测试。第二阶段分离命令处理，扩充物品、回退、背包和传送。
+
+交付版本在 [README](README.md) 提供运行方法。建议先运行测试，再从校门向南进入实验室，用 `look` 观察物品，输入 `go south` 触发传送，最后用 `back` 验证回退。
 
 ### 1.1 复现原始版本
 
@@ -244,9 +246,9 @@ Player 用 Deque 保存出发点。校门向南到实验室，再向东到办公
 
 ### 5.5 一次可复现的联动试玩
 
-[输入命令](docs/day2-input.txt) · [程序输出](docs/day2-output.txt) · [集成测试](test/cn/edu/whut/sept/zuul/GameIntegrationTest.java)
+[终端回放](docs/campus.cast) · [输入命令](docs/day2-input.txt) · [程序输出](docs/day2-output.txt) · [集成测试](test/cn/edu/whut/sept/zuul/GameIntegrationTest.java)
 
-使用 `new Random(2)` 注入 Game，普通启动仍随机。运行 `.\mvnw.cmd "-Dtest=GameIntegrationTest#fullBagCanUseGroundCookieThenReturnFromTransport" test` 可以重测关键操作。
+终端记录为 asciicast v2，下载后可用 `asciinema play docs/campus.cast` 回放。脚本依次送入命令，输出来自实际运行的 Java 程序。使用 `new Random(2)` 注入 Game，普通启动仍随机。运行 `.\mvnw.cmd "-Dtest=GameIntegrationTest#fullBagCanUseGroundCookieThenReturnFromTransport" test` 可以重测关键操作。
 
 |操作|本次观察|
 |---|---|
@@ -278,19 +280,87 @@ Windows 使用 JDK 12.0.1，GitHub Actions 使用 JDK 17，Maven Wrapper 固定�
 
 [测试和文档运行](https://github.com/gHaha666/world-of-zuul-1-template/actions/runs/51540966617) · [规范检查](https://github.com/gHaha666/world-of-zuul-1-template/actions/runs/51540966623)
 
-### 6.3 12 月 25 日回归结果
+### 6.3 四项功能扩充后的第一次回归
 
 8 个测试类执行 45 项，其中命令注册 5 项、解析 5 项、房间 6 项、物品 4 项、玩家 7 项、传送 4 项、背包 9 项、集成 5 项。失败、错误和跳过均为 0。Checkstyle 未发现违规，Javadoc 生成成功。
 
 JaCoCo 统计本地版本 3e177f4 的行覆盖率为 213/224（95.09%），分支覆盖率为 73/88（82.95%）。集成测试改为直接构造 Game 后，Main 不再由这些测试执行。后续复测应覆盖真实入口、错误参数与物品冲突分支。第 6.2 节的数据只对应改动前的版本。
 
+### 6.4 最终验收
+
+[版本 80dd2cb](https://github.com/gHaha666/world-of-zuul-1-template/tree/80dd2cb) 的 8 个测试类共执行 **53 项测试，失败、错误、跳过均为 0**。
+
+|测试类|通过数|检查重点|
+|---|---:|---|
+|[RoomTest](test/cn/edu/whut/sept/zuul/RoomTest.java)|6|单向出口、物品与重复观察|
+|[ParserTest](test/cn/edu/whut/sept/zuul/ParserTest.java)|5|空白行、参数保留和未知命令|
+|[CommandRegistryTest](test/cn/edu/whut/sept/zuul/CommandRegistryTest.java)|6|非法名称、重复注册、帮助同步|
+|[ItemTest](test/cn/edu/whut/sept/zuul/ItemTest.java)|5|空名称、负重量、多词名称|
+|[PlayerTest](test/cn/edu/whut/sept/zuul/PlayerTest.java)|8|起点、重复访问、无效出口、传送失败|
+|[TransporterRoomTest](test/cn/edu/whut/sept/zuul/TransporterRoomTest.java)|4|候选过滤、固定种子与多态|
+|[InventoryTest](test/cn/edu/whut/sept/zuul/InventoryTest.java)|11|满载、同名冲突、丢弃、饼干消耗|
+|[GameIntegrationTest](test/cn/edu/whut/sept/zuul/GameIntegrationTest.java)|8|控制台入口、EOF、异常输入和联动试玩|
+
+|阶段|测试数|行覆盖|分支覆盖|
+|---|---:|---:|---:|
+|原版基线|10|121/122|33/34|
+|四项功能|45|213/224|73/88|
+|交付复测|53|223/224（99.55%）|88/88（100%）|
+
+![JaCoCo 分包统计](docs/images/final-coverage.png)
+
+统计取自 JaCoCo XML 的 LINE 和 BRANCH 计数，图中第一项百分比对应指令覆盖率。唯一未执行的行来自 Main 的默认构造器，实际启动直接调用静态 main。分支全部命中仍不能穷尽所有输入顺序和随机落点。
+
+### 6.5 边界与回归
+
+|场景|实测与预期一致的结果|回归方法|
+|---|---|---|
+|进入办公室，向北失败再回退|返回实验室，不增加无效历史|fullBagCanUseGroundCookieThenReturnFromTransport|
+|背包和地面有同名钥匙|drop all 整体拒绝，书仍在包里|dropAllChecksConflictsBeforeMovingAnything|
+|候选只有出发房间|传送失败，历史仍可回起点|failedTransportPreservesLocationAndHistory|
+|注册带空格的命令名|抛出异常，帮助清单不变|invalidNameDoesNotChangeHelp|
+|没有 quit 就到达输入末尾|正常显示结束语|endOfInputStopsCleanly|
+
+### 6.6 自动检查与排错
+
+[Checkstyle](https://github.com/gHaha666/world-of-zuul-1-template/actions/runs/51786899571) 检查 src 和 test，违规为 0。[测试与文档](https://github.com/gHaha666/world-of-zuul-1-template/actions/runs/51786899614) 在 JDK 17 上运行 Maven，确认 Surefire、JaCoCo 和 Javadoc 结果存在后上传。下图为 GitHub Actions 接口返回的主分支记录。
+
+![工作流查询结果](docs/images/ci-results.png)
+
+重构时 17 个测试通过，但线上文档生成仍失败。对照[失败日志](https://github.com/gHaha666/world-of-zuul-1-template/actions/runs/51784948572)和本地 JDK 12 输出后，发现 JDK 17 报告了私有字段缺少注释。[补充说明](https://github.com/gHaha666/world-of-zuul-1-template/commit/1298423) 后在同一 PR 复测，没有放宽文档检查。另一次下载 Maven 失败发生在测试前，线上改用预装 Maven，本地保留 Wrapper。这两个问题分别发生在测试后和测试前，需要根据日志定位具体步骤。
+
 ## 7. 个人软件过程
 
 12 月 24 日先合并[源码分析与地图](https://github.com/gHaha666/world-of-zuul-1-template/pull/13)，再通过[第二次变更](https://github.com/gHaha666/world-of-zuul-1-template/pull/14)整理注释、构建和测试。计划工时、问题与任务链接见[开发记录](docs/PLAN.md)。
 
-## 8. 阶段反思
+### 7.1 任务和版本演进
+
+|阶段|任务|合并记录|可核查的变化|
+|---|---|---|---|
+|理解与规范|1～5|[#13](https://github.com/gHaha666/world-of-zuul-1-template/pull/13)、[#14](https://github.com/gHaha666/world-of-zuul-1-template/pull/14)|[v0.1-baseline](https://github.com/gHaha666/world-of-zuul-1-template/tree/v0.1-baseline) 固定原版行为|
+|设计改进|6|[#15](https://github.com/gHaha666/world-of-zuul-1-template/pull/15)|[v0.2-refactor](https://github.com/gHaha666/world-of-zuul-1-template/tree/v0.2-refactor) 分离解析和执行|
+|观察与移动|7～8|[#16](https://github.com/gHaha666/world-of-zuul-1-template/pull/16)、[#17](https://github.com/gHaha666/world-of-zuul-1-template/pull/17)|房间物品、历史及传送|
+|负重与饼干|9|[#18](https://github.com/gHaha666/world-of-zuul-1-template/pull/18)|转移、扩容及试玩脚本|
+|复测与自动化|10～11|[#19](https://github.com/gHaha666/world-of-zuul-1-template/pull/19)|[入口及冲突测试](https://github.com/gHaha666/world-of-zuul-1-template/commit/10a5e37)、[检查报告产物](https://github.com/gHaha666/world-of-zuul-1-template/commit/91a0113)|
+|报告与交付|12|[报告分支记录](https://github.com/gHaha666/world-of-zuul-1-template/pulls?q=is%3Apr+head%3Adocs%2Ffinal-report)|以 v1.0-final 标记本次课程交付|
+
+### 7.2 计划和实际进度
+
+|原定阶段|预计投入|实际完成日期|实际净工时|
+|---|---:|---|---|
+|阅读与基线|6.5 h|12 月 24 日|未计时|
+|重构与扩充|8.5 h|12 月 25 日|未计时|
+|测试与定稿|7 h|12 月 25 日晚，提前一天|未计时|
+
+原估算共 22 小时。功能合并后已经有 45 项测试和可复现的试玩脚本，剩余验收因此提前。提交时间可以验证先后顺序，但无法排除等待构建和离开电脑的间隔，无法据此计算净投入和节省比例。后续扩充可在任务开始、暂停和结束时分别记录时间。
+
+## 8. 实践总结与局限
 
 最值得保留的断言是错误之后还可以做什么。例如只验证程序打印了 Quit what?，无法排除打印后直接退出的错误。继续输入 help 并检查输出顺序，才能验证主循环仍在运行。
+
+正常地图不会出现两把同名钥匙，单次试玩难以验证批量丢弃发生冲突时会怎样。单测在背包和地面分别放入同名钥匙，额外检查书有没有提前移到地上。以后允许自定义地图时，这项测试仍能保护批量操作。
+
+目前地图固定在 Game.createRooms，物品以英文名称区分。若允许同名物品，应先明确按名称取一件还是全部，再决定是否增加独立标识。饼干和传送共享随机源，增加一次抽取就可能改变后续路线，所以除了固定种子试玩，还需要单独测试落点限制。
 
 ## 9. 参考资料
 

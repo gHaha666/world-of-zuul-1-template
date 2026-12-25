@@ -61,3 +61,9 @@
 原计划 26 日的测试、工作流核验与文档定稿提前到 25 日完成，便于把后续扩充与本次交付分开。保留最初估时和实际提交日期，版本标签用于固定验收范围。
 
 从 45 项回归结果出发，先补入口、失败传送、冲突和参数错误，再根据 JaCoCo 未覆盖分支补测注册非法命令名。CI 增加产物存在性检查，防止只显示任务成功却没有可下载的测试或文档结果。
+
+### 最终核对
+
+- [测试和工作流 PR](https://github.com/gHaha666/world-of-zuul-1-template/pull/19) 合并后，[主分支测试](https://github.com/gHaha666/world-of-zuul-1-template/actions/runs/51786899614)和[规范检查](https://github.com/gHaha666/world-of-zuul-1-template/actions/runs/51786899571)均通过。53 项测试，分支覆盖 88/88。
+- [任务 #12](https://github.com/gHaha666/world-of-zuul-1-template/issues/12) 汇总原始和最终类图、两版地图、终端回放和报告。交付点用 v1.0-final 标记。
+- 各阶段实际合并记录、预计用时和未计时说明见[报告第七章](../REPORT.md#7-个人软件过程)。
