@@ -15,6 +15,7 @@ public final class CommandRegistry {
         register("go", new GoCommand());
         register("quit", new QuitCommand());
         register("help", new HelpCommand(this));
+        register("back", new BackCommand());
         register("look", new LookCommand());
     }
 
