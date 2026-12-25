@@ -40,4 +40,30 @@ class RoomTest {
         assertTrue(text.startsWith("You are outside.\nExits:"));
         assertTrue(text.contains("east") && text.contains("west"));
     }
+
+    @Test
+    void emptyRoomShowsZero() {
+        assertTrue(new Room("lab").getLongDescription().contains("Total: 0 kg"));
+    }
+
+    @Test
+    void findsAndRemovesIgnoringCase() {
+        Inventory items = new Room("lab").items();
+        Item key = new Item("Key", "brass", 1);
+        items.add(key);
+        assertSame(key, items.find("KEY"));
+        assertSame(key, items.remove("key"));
+        assertNull(items.find("key"));
+    }
+
+    @Test
+    void lookingTwiceKeepsBothItems() {
+        Room lab = new Room("lab");
+        lab.items().add(new Item("book", "Java", 2));
+        lab.items().add(new Item("tool kit", "Tools", 3));
+        String first = lab.getLongDescription();
+        assertTrue(first.contains("Total: 5 kg"));
+        assertEquals(first, lab.getLongDescription());
+    }
+
 }
