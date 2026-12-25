@@ -84,6 +84,8 @@ public class Game {
         lab.items().add(new Item("key", "Office key", 1));
         pub.items().add(new Item("coffee", "A warm flask", 1));
         List<Room> rooms = List.of(outside, theater, pub, lab, office);
+        Room bakery = rooms.get(random.nextInt(rooms.size()));
+        bakery.items().add(new Item("cookie", "Magic cookie: eat to carry 5 kg more", 1));
         lab.setExit("south", new TransporterRoom(rooms, random));
         return outside;
     }

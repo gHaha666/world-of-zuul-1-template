@@ -53,4 +53,21 @@ class GameIntegrationTest {
         assertSequence(play("help"), "Your command words", "Good bye.");
     }
 
+
+    @Test
+    void fullBagCanUseGroundCookieThenReturnFromTransport() {
+        String script = String.join("\n", "go south", "LOOK", "take Tool Kit", "take book", "take key",
+                "items", "eat cookie", "eat cookie", "take key", "items", "go east", "drop book", "drop all",
+                "items", "go north", "back", "go south", "back", "back", "back", "quit");
+        ByteArrayOutputStream bytes = new ByteArrayOutputStream();
+        try (PrintStream out = new PrintStream(bytes, true, StandardCharsets.UTF_8)) {
+            new Game(new ByteArrayInputStream(script.getBytes(StandardCharsets.UTF_8)), out,
+                    new java.util.Random(2)).play();
+        }
+        assertSequence(bytes.toString(StandardCharsets.UTF_8), "Taken: tool kit", "Too heavy", "key (1 kg)",
+                "Load: 5/5", "Capacity: 10", "No cookie", "Taken: key", "Load: 6/10", "Dropped: book",
+                "Dropped all", "Total: 6 kg", "Load: 0/10", "no door", "computing lab", "Transported!",
+                "computing lab", "main entrance", "nowhere", "Good bye.");
+    }
+
 }

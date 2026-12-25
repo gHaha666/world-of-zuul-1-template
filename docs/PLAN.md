@@ -46,3 +46,12 @@
 ## 12 月 25 日验证记录
 
 [命令重构](https://github.com/gHaha666/world-of-zuul-1-template/pull/15) 首次验证中，本地 JDK 12 通过，线上 JDK 17 对新增私有字段报告缺少说明。17 项测试本身均已通过。补齐字段说明后使用相同工作流复测，保留文档警告导致构建失败的设置。
+
+|任务|阶段结果|验证重点|
+|---|---|---|
+|[#6 命令重构](https://github.com/gHaha666/world-of-zuul-1-template/pull/15)|17 项通过，标签 v0.2-refactor|保留旧行为断言，验证 EOF|
+|[#7 观察物品](https://github.com/gHaha666/world-of-zuul-1-template/pull/16)|24 项通过|多件物品与重复查看|
+|[#8 回退和传送](https://github.com/gHaha666/world-of-zuul-1-template/pull/17)|35 项通过|失败移动与传送历史|
+|[#9 背包与饼干](https://github.com/gHaha666/world-of-zuul-1-template/issues/9)|45 项通过|满载、转移、扩容及[完整试玩](day2-output.txt)|
+
+第 10～12 项留到最终复测、工作流验收和报告定稿。

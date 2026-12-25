@@ -1,0 +1,22 @@
+help
+go south
+LOOK
+take Tool Kit
+take book
+take key
+items
+eat cookie
+eat cookie
+take key
+items
+go east
+drop book
+drop all
+items
+go north
+back
+go south
+back
+back
+back
+quit
