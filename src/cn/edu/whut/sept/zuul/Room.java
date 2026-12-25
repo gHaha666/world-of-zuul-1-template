@@ -81,4 +81,14 @@ public class Room {
         return items;
     }
 
+
+    /**
+     * 解析进入这个房间后的实际位置。
+     * @param source 移动前所在的房间
+     * @return 普通房间返回自身，无法抵达时返回 null
+     */
+    public Room enterFrom(Room source) {
+        return this;
+    }
+
 }

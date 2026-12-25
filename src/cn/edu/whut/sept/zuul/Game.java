@@ -4,6 +4,8 @@ import cn.edu.whut.sept.zuul.command.CommandHandler;
 import cn.edu.whut.sept.zuul.command.CommandRegistry;
 import java.io.InputStream;
 import java.io.PrintStream;
+import java.util.List;
+import java.util.Random;
 import java.util.Scanner;
 
 /**
@@ -34,16 +36,27 @@ public class Game {
      * @param out 输出流
      */
     public Game(InputStream input, PrintStream out) {
+        this(input, out, new Random());
+    }
+
+    /**
+     * 指定随机源以便重放同一局游戏。
+     * @param input 输入流
+     * @param out 输出流
+     * @param random 随机源
+     */
+    public Game(InputStream input, PrintStream out, Random random) {
         this.input = new Scanner(input);
         this.out = out;
-        player = new Player("Explorer", createRooms());
+        player = new Player("Explorer", createRooms(random));
     }
 
     /**
      * 初始化校园地图。
+     * @param random 随机源
      * @return 起点
      */
-    private Room createRooms() {
+    private Room createRooms(Random random) {
         Room outside, theater, pub, lab, office;
 
         outside = new Room("outside the main entrance of the university");
@@ -70,6 +83,8 @@ public class Game {
         lab.items().add(new Item("book", "Java handbook", 2));
         lab.items().add(new Item("key", "Office key", 1));
         pub.items().add(new Item("coffee", "A warm flask", 1));
+        List<Room> rooms = List.of(outside, theater, pub, lab, office);
+        lab.setExit("south", new TransporterRoom(rooms, random));
         return outside;
     }
 
